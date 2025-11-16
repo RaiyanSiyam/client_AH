@@ -5,4 +5,4 @@ export enum Language {
   EN = 'en',
 }
 
-export type ContentType = typeof content.bn;
+
