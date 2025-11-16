@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Panel</h1>
+
+        <!-- Gallery Section -->
+        <div class="section">
+            <h2>Gallery</h2>
+            <form id="gallery-form">
+                <input type="text" name="src" placeholder="Image Source" required>
+                <input type="text" name="alt" placeholder="Image Alt Text">
+                <select name="language" required>
+                    <option value="en">English</option>
+                    <option value="bn">Bengali</option>
+                </select>
+                <button type="submit">Add Gallery Item</button>
+            </form>
+            <div id="gallery-list"></div>
+        </div>
+
+        <!-- Endorsements Section -->
+        <div class="section">
+            <h2>Endorsements</h2>
+            <form id="endorsements-form">
+                <input type="text" name="name" placeholder="Name" required>
+                <textarea name="quote" placeholder="Quote" required></textarea>
+                <input type="text" name="image" placeholder="Image URL">
+                <select name="language" required>
+                    <option value="en">English</option>
+                    <option value="bn">Bengali</option>
+                </select>
+                <button type="submit">Add Endorsement</button>
+            </form>
+            <div id="endorsements-list"></div>
+        </div>
+
+        <!-- Press Section -->
+        <div class="section">
+            <h2>Press</h2>
+            <form id="press-form">
+                <input type="text" name="title" placeholder="Title" required>
+                <input type="text" name="source" placeholder="Source" required>
+                <input type="text" name="url" placeholder="URL" required>
+                <input type="text" name="date" placeholder="Date" required>
+                <input type="text" name="image" placeholder="Image URL">
+                <input type="text" name="alt" placeholder="Image Alt Text">
+                <select name="language" required>
+                    <option value="en">English</option>
+                    <option value="bn">Bengali</option>
+                </select>
+                <button type="submit">Add Press Article</button>
+            </form>
+            <div id="press-list"></div>
+        </div>
+
+        <!-- Manifesto Section -->
+        <div class="section">
+            <h2>Manifesto</h2>
+            <form id="manifesto-form">
+                <input type="text" name="title" placeholder="Title" required>
+                <textarea name="description" placeholder="Description" required></textarea>
+                <input type="text" name="imageUrl" placeholder="Image URL">
+                <input type="text" name="pdfUrl" placeholder="PDF URL" required>
+                <select name="language" required>
+                    <option value="en">English</option>
+                    <option value="bn">Bengali</option>
+                </select>
+                <button type="submit">Add Manifesto Item</button>
+            </form>
+            <div id="manifesto-list"></div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

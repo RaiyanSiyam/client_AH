@@ -1,0 +1,34 @@
+CREATE TABLE gallery (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    src VARCHAR(255) NOT NULL,
+    alt VARCHAR(255),
+    language VARCHAR(2) NOT NULL
+);
+
+CREATE TABLE endorsements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    quote TEXT NOT NULL,
+    image VARCHAR(255),
+    language VARCHAR(2) NOT NULL
+);
+
+CREATE TABLE press (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    source VARCHAR(255) NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    date VARCHAR(255) NOT NULL,
+    image VARCHAR(255),
+    alt VARCHAR(255),
+    language VARCHAR(2) NOT NULL
+);
+
+CREATE TABLE manifesto (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    imageUrl VARCHAR(255),
+    pdfUrl VARCHAR(255) NOT NULL,
+    language VARCHAR(2) NOT NULL
+);

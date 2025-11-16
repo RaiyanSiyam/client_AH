@@ -197,14 +197,67 @@ const Layout: React.FC = () => {
     );
 };
 
+// --- Data Types ---
+interface GalleryItem {
+    id: number;
+    src: string;
+    alt: string;
+    language: string;
+}
+
+interface EndorsementItem {
+    id: number;
+    name: string;
+    quote: string;
+    image: string;
+    language: string;
+}
+
+interface PressArticle {
+    id: number;
+    title: string;
+    source: string;
+    url: string;
+    date: string;
+    image: string;
+    alt: string;
+    language: string;
+}
+
 // --- HomePage Component (The main landing page content) ---
 const HomePage: React.FC = () => {
     const { language, currentContent } = useOutletContext<{ language: Language, currentContent: ContentType }>();
+    const [gallery, setGallery] = useState<GalleryItem[]>([]);
+    const [endorsements, setEndorsements] = useState<EndorsementItem[]>([]);
+    const [press, setPress] = useState<PressArticle[]>([]);
     const [isFacebookSdkReady, setIsFacebookSdkReady] = useState(false);
     const [isPopupVisible, setIsPopupVisible] = useState(true);
 
     const handleClosePopup = useCallback(() => setIsPopupVisible(false), []);
     const isBengali = language === Language.BN;
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const [galleryRes, endorsementsRes, pressRes] = await Promise.all([
+                    fetch('/api/gallery'),
+                    fetch('/api/endorsements'),
+                    fetch('/api/press')
+                ]);
+                const galleryData = await galleryRes.json();
+                const endorsementsData = await endorsementsRes.json();
+                const pressData = await pressRes.json();
+                const currentLang = language === Language.BN ? 'bn' : 'en';
+                setGallery(galleryData.filter((item: GalleryItem) => item.language === currentLang));
+                setEndorsements(endorsementsData.filter((item: EndorsementItem) => item.language === currentLang));
+                setPress(pressData.filter((item: PressArticle) => item.language === currentLang));
+            } catch (error) {
+                console.error("Failed to fetch data:", error);
+            }
+        };
+
+        fetchData();
+    }, [language]);
 
     useEffect(() => {
         const initFacebookSdk = () => {
@@ -329,7 +382,7 @@ const HomePage: React.FC = () => {
                         <h2 className="text-4xl lg:text-5xl font-black text-[#00523A] mt-2 leading-tight">{currentContent.endorsements.heading}</h2>
                     </div>
                     <div className="mt-16 grid md:grid-cols-3 gap-8">
-                        {currentContent.endorsements.list.map((item, index) => (
+                        {endorsements.map((item, index) => (
                             <div key={index} className="bg-white p-8 rounded-lg shadow-lg border-l-8 border-yellow-400 flex flex-col items-start">
                                 {item.image && <img src={item.image} alt={item.name} className="w-20 h-20 rounded-full object-cover mb-4 ring-2 ring-yellow-400" onError={(e) => (e.currentTarget.src = 'https://placehold.co/80x80/ccc/333?text=User')} />}
                                 <p className="text-lg text-gray-700 leading-relaxed italic flex-grow">"{item.quote}"</p>
@@ -347,7 +400,7 @@ const HomePage: React.FC = () => {
                         <h2 className="text-4xl lg:text-5xl font-black text-[#00523A] mt-2 leading-tight">{currentContent.press.heading}</h2>
                     </div>
                     <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {currentContent.press.articles.map((article, index) => (
+                        {press.map((article, index) => (
                             <a key={index} href={article.url} target="_blank" rel="noopener noreferrer" className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col group transition-transform duration-300 hover:scale-[1.03]">
                                 <img src={article.image} alt={article.alt} className="w-full h-48 object-cover" onError={(e) => (e.currentTarget.src = `https://placehold.co/600x400/eee/333?text=${encodeURIComponent(article.alt)}`)} />
                                 <div className="p-6 flex flex-col flex-grow">
@@ -368,7 +421,7 @@ const HomePage: React.FC = () => {
                         <h2 className="text-4xl lg:text-5xl font-black text-[#00523A] mt-2 leading-tight">{currentContent.gallery.heading}</h2>
                     </div>
                     <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        {currentContent.gallery.images.map((image, index) => (
+                        {gallery.map((image, index) => (
                             <img key={index} src={image.src} alt={image.alt} className="w-full h-64 object-cover rounded-lg shadow-lg transform transition-transform duration-300 hover:scale-105" onError={(e) => (e.currentTarget.src = 'https://placehold.co/600x400/ccc/333?text=Gallery+Image')} />
                         ))}
                     </div>
